@@ -130,7 +130,7 @@ fun MonthDetailScreen(vm: ReceiptViewModel, navController: NavController) {
                     Icon(Icons.Default.ChevronLeft, contentDescription = "上个月")
                 }
                 Text("$year 年 $month 月", style = MaterialTheme.typography.titleMedium)
-                IconButton(onClick = { monthOffset += 1 }) {
+                IconButton(onClick = { monthOffset += 1 }, enabled = monthOffset < 0) {
                     Icon(Icons.Default.ChevronRight, contentDescription = "下个月")
                 }
             }
@@ -143,13 +143,9 @@ fun MonthDetailScreen(vm: ReceiptViewModel, navController: NavController) {
 
             Text("选择其他月份", style = MaterialTheme.typography.labelLarge)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(-2, -1, 0, 1, 2).forEach { delta ->
+                listOf(-2, -1, 0).forEach { delta ->
                     OutlinedButton(onClick = { monthOffset = delta }) {
-                        Text(
-                            if (delta == 0) "本月"
-                            else if (delta < 0) "${-delta}月前"
-                            else "${delta}月后"
-                        )
+                        Text(if (delta == 0) "本月" else "${-delta}月前")
                     }
                 }
             }
