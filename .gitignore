@@ -1,0 +1,19 @@
+# Gradle / build artifacts
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+
+# Local SDK paths (machine-specific, must not be committed)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Captures / external native builds
+/captures
+.externalNativeBuild
+.cxx

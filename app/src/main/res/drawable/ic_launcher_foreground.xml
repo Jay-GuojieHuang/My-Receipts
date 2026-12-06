@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 账本外框（缩至 32x48，居中于 54,54） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M41,30 L67,30 A3,3 0 0 1 70,33 L70,75 A3,3 0 0 1 67,78 L41,78 A3,3 0 0 1 38,75 L38,33 A3,3 0 0 1 41,30 Z" />
+    <!-- 左侧装订条 -->
+    <path
+        android:fillColor="#1C1C1E"
+        android:pathData="M45,30 L50,30 L50,78 L45,78 Z" />
+    <!-- 三条横线 -->
+    <path
+        android:fillColor="#1C1C1E"
+        android:pathData="M55,40 L66,40 L66,43 L55,43 Z" />
+    <path
+        android:fillColor="#1C1C1E"
+        android:pathData="M55,50 L66,50 L66,53 L55,53 Z" />
+    <path
+        android:fillColor="#1C1C1E"
+        android:pathData="M55,60 L63,60 L63,63 L55,63 Z" />
+    <!-- 右下角圆点 -->
+    <path
+        android:fillColor="#1C1C1E"
+        android:pathData="M66,70 A4,4 0 1,1 58,70 A4,4 0 1,1 66,70 Z" />
+</vector>

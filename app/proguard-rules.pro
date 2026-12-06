@@ -1,0 +1,3 @@
+-dontwarn org.jetbrains.annotations.**
+-keepattributes Signature
+-keep class au.com.receiptbudget.data.** { *; }
