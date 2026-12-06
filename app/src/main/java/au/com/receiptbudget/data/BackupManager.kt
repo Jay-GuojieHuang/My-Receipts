@@ -17,7 +17,11 @@ data class BackupData(
 )
 
 class BackupManager(private val repository: ReceiptRepository) {
-    private val json = Json { ignoreUnknownKeys = true }
+    // coerceInputValues: 旧备份中 note 等非空字段可能为 null，遇 null 时使用默认值而非直接抛错
+    private val json = Json {
+        ignoreUnknownKeys = true
+        coerceInputValues = true
+    }
 
     suspend fun exportJson(): String {
         val receipts = repository.allReceipts.first()
@@ -25,10 +29,10 @@ class BackupManager(private val repository: ReceiptRepository) {
         return json.encodeToString(BackupData(receipts = receipts, exportedAt = stamp))
     }
 
-    /** 返回成功导入的条数；逐条 upsert，按 id 去重覆盖。 */
+    /** 返回成功导入的条数；按 id 覆盖或插入，兼容跨设备恢复。 */
     suspend fun importJson(content: String): Result<Int> = runCatching {
         val backup = json.decodeFromString<BackupData>(content)
-        backup.receipts.forEach { repository.save(it) }
+        repository.importReceipts(backup.receipts)
         backup.receipts.size
     }
 

@@ -6,6 +6,7 @@ import androidx.room.Database
 import androidx.room.Delete
 import androidx.room.Entity
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
@@ -66,6 +67,10 @@ interface ReceiptDao {
     @Insert
     suspend fun insert(receipt: Receipt): Long
 
+    /** 导入专用：主键冲突时覆盖，不冲突时按原 id 插入。 */
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(receipt: Receipt)
+
     @Update
     suspend fun update(receipt: Receipt)
 
@@ -112,6 +117,11 @@ class ReceiptRepository(private val dao: ReceiptDao) {
     }
 
     suspend fun delete(receipt: Receipt) = dao.delete(receipt)
+
+    /** 导入备份专用：按原 id 覆盖或插入，确保新设备上备份记录可见。 */
+    suspend fun importReceipts(receipts: List<Receipt>) {
+        receipts.forEach { dao.upsert(it) }
+    }
 
     /** 删除指定时间区间（含端点）内的所有账目。 */
     suspend fun deleteRange(start: Long, end: Long) = dao.deleteRange(start, end)
